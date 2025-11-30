@@ -60,6 +60,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'tugas10';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Menghitung jarak antara data lama(buka tutup) masing masing 100 data dengan data baru 1 data menggunakan Dynamic Time Warping" href="tugas11.html" />
     <link rel="prev" title="NO2 Multi-day Forecast Pipeline" href="tugas9.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -201,6 +202,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tugas8.html">Proses Pengumpulan Data Gas NO₂ (Nitrogen Dioksida) Dari Citra Satelit Sentinel-5P Melalui Platform OpenEO Untuk Wilayah Kabupaten Pamekasan, Jawa Timur.</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tugas9.html">NO2 Multi-day Forecast Pipeline</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">IDENTIFIKASI SUARA ‘BUKA TUTUP’ MENGGUNAKAN FEATURE STATISTIK TIME SERIES</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tugas11.html">Menghitung jarak antara data lama(buka tutup) masing masing 100 data dengan data baru 1 data menggunakan Dynamic Time Warping</a></li>
 </ul>
 
     </div>
@@ -451,41 +453,41 @@ Requirement already satisfied: pandas in c:\users\thinkpad\appdata\local\program
 Requirement already satisfied: scikit-learn in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (1.7.2)
 Requirement already satisfied: matplotlib in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (3.10.6)
 Requirement already satisfied: streamlit in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (1.51.0)
-Requirement already satisfied: lazy_loader&gt;=0.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (0.4)
 Requirement already satisfied: pooch&gt;=1.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.8.2)
-Requirement already satisfied: msgpack&gt;=1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.1.2)
-Requirement already satisfied: typing_extensions&gt;=4.1.1 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from librosa) (4.15.0)
-Requirement already satisfied: scipy&gt;=1.6.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.15.3)
 Requirement already satisfied: soundfile&gt;=0.12.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (0.13.1)
-Requirement already satisfied: audioread&gt;=2.1.9 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (3.1.0)
 Requirement already satisfied: joblib&gt;=1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.5.2)
 Requirement already satisfied: decorator&gt;=4.3.0 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from librosa) (5.2.1)
-Requirement already satisfied: numba&gt;=0.51.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (0.62.1)
 Requirement already satisfied: soxr&gt;=0.3.2 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.0.0)
+Requirement already satisfied: audioread&gt;=2.1.9 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (3.1.0)
+Requirement already satisfied: lazy_loader&gt;=0.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (0.4)
+Requirement already satisfied: msgpack&gt;=1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.1.2)
+Requirement already satisfied: scipy&gt;=1.6.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (1.15.3)
+Requirement already satisfied: numba&gt;=0.51.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from librosa) (0.62.1)
+Requirement already satisfied: typing_extensions&gt;=4.1.1 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from librosa) (4.15.0)
 Requirement already satisfied: tzdata&gt;=2022.7 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from pandas) (2025.2)
-Requirement already satisfied: pytz&gt;=2020.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from pandas) (2025.2)
 Requirement already satisfied: python-dateutil&gt;=2.8.2 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: pytz&gt;=2020.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from pandas) (2025.2)
 Requirement already satisfied: threadpoolctl&gt;=3.1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from scikit-learn) (3.6.0)
 Requirement already satisfied: fonttools&gt;=4.22.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (4.60.0)
-Requirement already satisfied: pyparsing&gt;=2.3.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (3.2.5)
 Requirement already satisfied: contourpy&gt;=1.0.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (1.3.2)
 Requirement already satisfied: pillow&gt;=8 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (11.3.0)
-Requirement already satisfied: packaging&gt;=20.0 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from matplotlib) (25.0)
 Requirement already satisfied: cycler&gt;=0.10 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: packaging&gt;=20.0 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from matplotlib) (25.0)
+Requirement already satisfied: pyparsing&gt;=2.3.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (3.2.5)
 Requirement already satisfied: kiwisolver&gt;=1.3.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from matplotlib) (1.4.9)
-Requirement already satisfied: altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (5.5.0)
+Requirement already satisfied: requests&lt;3,&gt;=2.27 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (2.32.5)
+Requirement already satisfied: pyarrow&lt;22,&gt;=7.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (21.0.0)
 Requirement already satisfied: pydeck&lt;1,&gt;=0.8.0b4 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (0.9.1)
 Requirement already satisfied: tornado!=6.5.0,&lt;7,&gt;=6.0.3 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from streamlit) (6.5.2)
+Requirement already satisfied: gitpython!=3.1.19,&lt;4,&gt;=3.0.7 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (3.1.45)
+Requirement already satisfied: click&lt;9,&gt;=7.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (8.3.0)
+Requirement already satisfied: altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (5.5.0)
+Requirement already satisfied: tenacity&lt;10,&gt;=8.1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (9.1.2)
+Requirement already satisfied: watchdog&lt;7,&gt;=2.1.5 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (6.0.0)
+Requirement already satisfied: cachetools&lt;7,&gt;=4.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (6.2.1)
+Requirement already satisfied: toml&lt;2,&gt;=0.10.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (0.10.2)
 Requirement already satisfied: blinker&lt;2,&gt;=1.5.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (1.9.0)
 Requirement already satisfied: protobuf&lt;7,&gt;=3.20 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (6.33.0)
-Requirement already satisfied: requests&lt;3,&gt;=2.27 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (2.32.5)
-Requirement already satisfied: toml&lt;2,&gt;=0.10.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (0.10.2)
-Requirement already satisfied: gitpython!=3.1.19,&lt;4,&gt;=3.0.7 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (3.1.45)
-Requirement already satisfied: pyarrow&lt;22,&gt;=7.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (21.0.0)
-Requirement already satisfied: click&lt;9,&gt;=7.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (8.3.0)
-Requirement already satisfied: tenacity&lt;10,&gt;=8.1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (9.1.2)
-Requirement already satisfied: cachetools&lt;7,&gt;=4.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (6.2.1)
-Requirement already satisfied: watchdog&lt;7,&gt;=2.1.5 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from streamlit) (6.0.0)
 Requirement already satisfied: jsonschema&gt;=3.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (4.25.1)
 Requirement already satisfied: narwhals&gt;=1.14.2 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (2.10.1)
 Requirement already satisfied: jinja2 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (3.1.6)
@@ -494,18 +496,18 @@ Requirement already satisfied: gitdb&lt;5,&gt;=4.0.1 in c:\users\thinkpad\appdat
 Requirement already satisfied: llvmlite&lt;0.46,&gt;=0.45.0dev0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from numba&gt;=0.51.0-&gt;librosa) (0.45.1)
 Requirement already satisfied: platformdirs&gt;=2.5.0 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from pooch&gt;=1.1-&gt;librosa) (4.4.0)
 Requirement already satisfied: six&gt;=1.5 in c:\users\thinkpad\appdata\roaming\python\python310\site-packages (from python-dateutil&gt;=2.8.2-&gt;pandas) (1.17.0)
-Requirement already satisfied: charset_normalizer&lt;4,&gt;=2 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from requests&lt;3,&gt;=2.27-&gt;streamlit) (3.4.4)
 Requirement already satisfied: idna&lt;4,&gt;=2.5 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from requests&lt;3,&gt;=2.27-&gt;streamlit) (3.11)
-Requirement already satisfied: certifi&gt;=2017.4.17 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from requests&lt;3,&gt;=2.27-&gt;streamlit) (2025.10.5)
 Requirement already satisfied: urllib3&lt;3,&gt;=1.21.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from requests&lt;3,&gt;=2.27-&gt;streamlit) (2.5.0)
+Requirement already satisfied: certifi&gt;=2017.4.17 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from requests&lt;3,&gt;=2.27-&gt;streamlit) (2025.10.5)
+Requirement already satisfied: charset_normalizer&lt;4,&gt;=2 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from requests&lt;3,&gt;=2.27-&gt;streamlit) (3.4.4)
 Requirement already satisfied: cffi&gt;=1.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from soundfile&gt;=0.12.1-&gt;librosa) (2.0.0)
 Requirement already satisfied: pycparser in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from cffi&gt;=1.0-&gt;soundfile&gt;=0.12.1-&gt;librosa) (2.23)
 Requirement already satisfied: smmap&lt;6,&gt;=3.0.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from gitdb&lt;5,&gt;=4.0.1-&gt;gitpython!=3.1.19,&lt;4,&gt;=3.0.7-&gt;streamlit) (5.0.2)
 Requirement already satisfied: MarkupSafe&gt;=2.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jinja2-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (3.0.3)
-Requirement already satisfied: jsonschema-specifications&gt;=2023.03.6 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (2025.9.1)
-Requirement already satisfied: attrs&gt;=22.2.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (25.4.0)
-Requirement already satisfied: rpds-py&gt;=0.7.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (0.28.0)
 Requirement already satisfied: referencing&gt;=0.28.4 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (0.37.0)
+Requirement already satisfied: attrs&gt;=22.2.0 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (25.4.0)
+Requirement already satisfied: jsonschema-specifications&gt;=2023.03.6 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (2025.9.1)
+Requirement already satisfied: rpds-py&gt;=0.7.1 in c:\users\thinkpad\appdata\local\programs\python\python310\lib\site-packages (from jsonschema&gt;=3.0-&gt;altair!=5.4.0,!=5.4.1,&lt;6,&gt;=4.0-&gt;streamlit) (0.28.0)
 </pre></div>
 </div>
 </div>
@@ -573,44 +575,49 @@ Requirement already satisfied: referencing&gt;=0.28.4 in c:\users\thinkpad\appda
 <span class="g g-Whitespace">     </span><span class="mi">11</span>         <span class="n">feat</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
 <span class="g g-Whitespace">     </span><span class="mi">12</span>         <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">feat</span><span class="p">)</span>
 
-<span class="nn">Cell In[2], line 10,</span> in <span class="ni">extract_features</span><span class="nt">(file_path)</span>
+<span class="nn">Cell In[2], line 2,</span> in <span class="ni">extract_features</span><span class="nt">(file_path)</span>
 <span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span><span class="w"> </span><span class="nf">extract_features</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">x</span><span class="p">,</span> <span class="n">sr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="n">x</span><span class="p">,</span> <span class="n">sr</span> <span class="o">=</span> <span class="n">librosa</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">sr</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="n">features</span> <span class="o">=</span> <span class="p">{</span>
 <span class="g g-Whitespace">      </span><span class="mi">5</span>         <span class="s2">&quot;mean&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
 <span class="g g-Whitespace">      </span><span class="mi">6</span>         <span class="s2">&quot;std&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
-<span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
-<span class="g g-Whitespace">      </span><span class="mi">8</span>         <span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
-<span class="g g-Whitespace">      </span><span class="mi">9</span>         <span class="s2">&quot;rms&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span>
-<span class="ne">---&gt; </span><span class="mi">10</span>         <span class="s2">&quot;zcr&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">librosa</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">zero_crossing_rate</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span>
-<span class="g g-Whitespace">     </span><span class="mi">11</span>         <span class="s2">&quot;skew&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">skew</span><span class="p">(),</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>
 <span class="g g-Whitespace">     </span><span class="mi">12</span>         <span class="s2">&quot;kurt&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">kurt</span><span class="p">()</span>
 <span class="g g-Whitespace">     </span><span class="mi">13</span>     <span class="p">}</span>
 <span class="g g-Whitespace">     </span><span class="mi">14</span>     <span class="k">return</span> <span class="n">features</span>
 
-<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\librosa\feature\spectral.py:1125,</span> in <span class="ni">zero_crossing_rate</span><span class="nt">(y, frame_length, hop_length, center, **kwargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1122</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;axis&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span>
-<span class="g g-Whitespace">   </span><span class="mi">1123</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;pad&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1125</span> <span class="n">crossings</span> <span class="o">=</span> <span class="n">zero_crossings</span><span class="p">(</span><span class="n">y_framed</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1127</span> <span class="n">zcrate</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">crossings</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1128</span> <span class="k">return</span> <span class="n">zcrate</span>
+<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\librosa\core\audio.py:176,</span> in <span class="ni">load</span><span class="nt">(path, sr, mono, offset, duration, dtype, res_type)</span>
+<span class="g g-Whitespace">    </span><span class="mi">173</span> <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">174</span>     <span class="c1"># Otherwise try soundfile first, and then fall back if necessary</span>
+<span class="g g-Whitespace">    </span><span class="mi">175</span>     <span class="k">try</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">176</span>         <span class="n">y</span><span class="p">,</span> <span class="n">sr_native</span> <span class="o">=</span> <span class="n">__soundfile_load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">dtype</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">178</span>     <span class="k">except</span> <span class="n">sf</span><span class="o">.</span><span class="n">SoundFileRuntimeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">179</span>         <span class="c1"># If soundfile failed, try audioread instead</span>
+<span class="g g-Whitespace">    </span><span class="mi">180</span>         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">PurePath</span><span class="p">)):</span>
 
-<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\librosa\core\audio.py:1278,</span> in <span class="ni">zero_crossings</span><span class="nt">(y, threshold, ref_magnitude, pad, zero_pos, axis)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1275</span> <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1276</span> <span class="n">zi</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">swapaxes</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1278</span> <span class="n">_zc_wrapper</span><span class="p">(</span><span class="n">yi</span><span class="p">,</span> <span class="n">threshold</span><span class="p">,</span> <span class="n">zero_pos</span><span class="p">,</span> <span class="n">zi</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1280</span> <span class="n">zi</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">pad</span>
-<span class="g g-Whitespace">   </span><span class="mi">1282</span> <span class="k">return</span> <span class="n">z</span>
+<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\librosa\core\audio.py:209,</span> in <span class="ni">__soundfile_load</span><span class="nt">(path, offset, duration, dtype)</span>
+<span class="g g-Whitespace">    </span><span class="mi">206</span>     <span class="n">context</span> <span class="o">=</span> <span class="n">path</span>
+<span class="g g-Whitespace">    </span><span class="mi">207</span> <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">208</span>     <span class="c1"># Otherwise, create the soundfile object</span>
+<span class="ne">--&gt; </span><span class="mi">209</span>     <span class="n">context</span> <span class="o">=</span> <span class="n">sf</span><span class="o">.</span><span class="n">SoundFile</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">211</span> <span class="k">with</span> <span class="n">context</span> <span class="k">as</span> <span class="n">sf_desc</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">212</span>     <span class="n">sr_native</span> <span class="o">=</span> <span class="n">sf_desc</span><span class="o">.</span><span class="n">samplerate</span>
 
-<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\numba\np\ufunc\gufunc.py:263,</span> in <span class="ni">GUFunc.__call__</span><span class="nt">(self, *args, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">259</span>         <span class="k">return</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">__array_ufunc__</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">260</span>             <span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;__call__&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
-<span class="g g-Whitespace">    </span><span class="mi">261</span>         <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">262</span>     <span class="k">else</span><span class="p">:</span>
-<span class="ne">--&gt; </span><span class="mi">263</span>         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ufunc</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">264</span> <span class="k">elif</span> <span class="s2">&quot;out&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">265</span>     <span class="c1"># If &quot;out&quot; argument is supplied</span>
-<span class="g g-Whitespace">    </span><span class="mi">266</span>     <span class="n">args</span> <span class="o">+=</span> <span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;out&quot;</span><span class="p">),)</span>
+<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\soundfile.py:690,</span> in <span class="ni">SoundFile.__init__</span><span class="nt">(self, file, mode, samplerate, channels, subtype, endian, format, closefd, compression_level, bitrate_mode)</span>
+<span class="g g-Whitespace">    </span><span class="mi">687</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bitrate_mode</span> <span class="o">=</span> <span class="n">bitrate_mode</span>
+<span class="g g-Whitespace">    </span><span class="mi">688</span> <span class="bp">self</span><span class="o">.</span><span class="n">_info</span> <span class="o">=</span> <span class="n">_create_info_struct</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">samplerate</span><span class="p">,</span> <span class="n">channels</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">689</span>                                  <span class="nb">format</span><span class="p">,</span> <span class="n">subtype</span><span class="p">,</span> <span class="n">endian</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">690</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">mode_int</span><span class="p">,</span> <span class="n">closefd</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">691</span> <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span><span class="o">.</span><span class="n">issuperset</span><span class="p">(</span><span class="s1">&#39;r+&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">seekable</span><span class="p">():</span>
+<span class="g g-Whitespace">    </span><span class="mi">692</span>     <span class="c1"># Move write position to 0 (like in Python file objects)</span>
+<span class="g g-Whitespace">    </span><span class="mi">693</span>     <span class="bp">self</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="nn">File ~\AppData\Local\Programs\Python\Python310\lib\site-packages\soundfile.py:1254,</span> in <span class="ni">SoundFile._open</span><span class="nt">(self, file, mode_int, closefd)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1252</span>         <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1253</span>             <span class="n">file</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">_sys</span><span class="o">.</span><span class="n">getfilesystemencoding</span><span class="p">())</span>
+<span class="ne">-&gt; </span><span class="mi">1254</span>     <span class="n">file_ptr</span> <span class="o">=</span> <span class="n">openfunction</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">mode_int</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_info</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1255</span> <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">1256</span>     <span class="n">file_ptr</span> <span class="o">=</span> <span class="n">_snd</span><span class="o">.</span><span class="n">sf_open_fd</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">mode_int</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_info</span><span class="p">,</span> <span class="n">closefd</span><span class="p">)</span>
 
 <span class="ne">KeyboardInterrupt</span>: 
 </pre></div>
@@ -1219,6 +1226,15 @@ Kelas kombinasi: [&#39;speakerA_close&#39; &#39;speakerA_open&#39; &#39;speakerB
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">NO2 Multi-day Forecast Pipeline</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="tugas11.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Menghitung jarak antara data lama(buka tutup) masing masing 100 data dengan data baru 1 data menggunakan Dynamic Time Warping</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
