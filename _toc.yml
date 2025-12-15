@@ -13,10 +13,12 @@ chapters:
 - file: tugas6
 - file: tugas7
 - file: Data Prepocessing
-- file: Data_Preprocessing_Outlier
+- file: Data_Prepocessing_Outlier
 - file: PRA_UTS
 - file: tugas8
 - file: tugas9
 - file: tugas10
+- file: tugas11
+- file: UAS_TimeSeries
 
 
